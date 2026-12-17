@@ -384,7 +384,8 @@
     gap: var(--space-5);
   }
 
-  .roadmap-card:only-child {
+  .roadmap-card:only-child,
+  app-skeleton:only-child {
     grid-column: 1 / -1;
   }
 }
@@ -396,6 +397,8 @@
 
   .journey-sidebar {
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--space-4);
   }
 

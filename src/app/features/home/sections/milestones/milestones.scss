@@ -249,3 +249,9 @@
     width: 100%;
   }
 }
+
+.milestones-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="back-to-top"
+  [class.is-visible]="isVisible()"
+  [attr.inert]="isVisible() ? null : ''"
+  [attr.aria-label]="'common.backToTop' | translate"
+  [attr.title]="'common.backToTop' | translate"
+  (click)="scrollToTop()"
+>
+  <svg lucideArrowUp [size]="22" aria-hidden="true"></svg>
+</button>

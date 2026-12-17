@@ -1,0 +1,86 @@
+<div class="skeleton" [class]="'skeleton--' + variant()" aria-hidden="true">
+  @switch (variant()) {
+    @case ('card') {
+      <div class="skeleton-header">
+        <span class="bone icon"></span>
+        <span class="bone pill"></span>
+      </div>
+
+      <span class="bone line w-40"></span>
+
+      <span class="bone heading w-100"></span>
+      <span class="bone heading w-70"></span>
+
+      <span class="bone line w-100"></span>
+      <span class="bone line w-90"></span>
+      <span class="bone line w-60"></span>
+
+      <div class="skeleton-footer">
+        <span class="bone line w-40"></span>
+      </div>
+    }
+
+    @case ('roadmap') {
+      <span class="bone heading w-80"></span>
+      <span class="bone line w-100"></span>
+
+      <div class="skeleton-divider"></div>
+
+      @for (item of [1, 2, 3, 4, 5]; track item) {
+        <div class="skeleton-row">
+          <span class="bone circle"></span>
+
+          <div class="skeleton-column">
+            <span class="bone line w-90"></span>
+            <span class="bone line w-40"></span>
+          </div>
+        </div>
+      }
+    }
+
+    @case ('event') {
+      <div class="skeleton-header">
+        <span class="bone line w-30"></span>
+        <span class="bone pill"></span>
+      </div>
+
+      <span class="bone heading w-80"></span>
+      <span class="bone line w-100"></span>
+      <span class="bone line w-90"></span>
+      <span class="bone line w-60"></span>
+    }
+
+    @case ('article') {
+      <div class="skeleton-header">
+        <span class="bone pill"></span>
+        <span class="bone line w-30"></span>
+      </div>
+
+      <span class="bone article-heading w-100"></span>
+      <span class="bone article-heading w-70"></span>
+
+      <span class="bone line w-100"></span>
+      <span class="bone line w-90"></span>
+
+      <div class="skeleton-row">
+        <span class="bone avatar"></span>
+
+        <div class="skeleton-column">
+          <span class="bone line w-40"></span>
+          <span class="bone line w-60"></span>
+        </div>
+      </div>
+
+      <div class="skeleton-divider"></div>
+
+      @for (item of [1, 2, 3]; track item) {
+        <div class="skeleton-paragraph">
+          <span class="bone line w-100"></span>
+          <span class="bone line w-100"></span>
+          <span class="bone line w-90"></span>
+          <span class="bone line w-70"></span>
+        </div>
+      }
+    }
+  }
+</div>

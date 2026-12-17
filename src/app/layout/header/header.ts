@@ -20,6 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { ThemeMode } from '../../core/models/theme.model';
 import { LanguageService } from '../../core/services/language.service';
+import { ReadingProgressService } from '../../core/services/reading-progress.service';
 import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
@@ -41,6 +42,7 @@ import { ThemeService } from '../../core/services/theme.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'onDocumentEscape($event)',
   },
 })
 export class Header {
@@ -48,6 +50,16 @@ export class Header {
   protected readonly languageService = inject(LanguageService);
 
   protected readonly mobileMenuOpen = signal(false);
+  protected readonly themeMenuOpen = signal(false);
+
+  private readonly mainNavigation = viewChild<ElementRef<HTMLElement>>('mainNavigation');
+
+  private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
+
+  private readonly themeControl = viewChild<ElementRef<HTMLElement>>('themeControl');
+
+  private readonly themeButton = viewChild<ElementRef<HTMLButtonElement>>('themeButton');
+  protected readonly readingProgress = inject(ReadingProgressService);
 
   protected readonly navigation = [
     { path: '/', label: 'nav.home' },
@@ -58,6 +70,7 @@ export class Header {
   protected readonly themeModes: readonly ThemeMode[] = ['light', 'dark', 'system'];
 
   protected toggleMobileMenu(): void {
+    this.closeThemeMenu();
     this.mobileMenuOpen.update((open) => !open);
   }
 
@@ -65,16 +78,8 @@ export class Header {
     this.mobileMenuOpen.set(false);
   }
 
-  protected changeTheme(mode: ThemeMode): void {
-    this.themeService.setTheme(mode);
-    this.closeThemeMenu();
-  }
-
-  protected readonly themeMenuOpen = signal(false);
-
-  private readonly themeControl = viewChild<ElementRef<HTMLElement>>('themeControl');
-
   protected toggleThemeMenu(): void {
+    this.closeMobileMenu();
     this.themeMenuOpen.update((open) => !open);
   }
 
@@ -82,11 +87,51 @@ export class Header {
     this.themeMenuOpen.set(false);
   }
 
-  protected onDocumentClick(event: MouseEvent): void {
-    const control = this.themeControl()?.nativeElement;
+  protected changeTheme(mode: ThemeMode): void {
+    this.themeService.setTheme(mode);
+    this.closeThemeMenu();
+  }
 
-    if (control && event.target instanceof Node && !control.contains(event.target)) {
+  protected onDocumentClick(event: MouseEvent): void {
+    const target = event.target;
+
+    if (!(target instanceof Node)) {
+      return;
+    }
+
+    if (this.themeMenuOpen()) {
+      const control = this.themeControl()?.nativeElement;
+
+      if (control && !control.contains(target)) {
+        this.closeThemeMenu();
+      }
+    }
+
+    if (this.mobileMenuOpen()) {
+      const navigation = this.mainNavigation()?.nativeElement;
+      const button = this.menuButton()?.nativeElement;
+
+      const clickedInsideNavigation = navigation?.contains(target);
+      const clickedMenuButton = button?.contains(target);
+
+      if (!clickedInsideNavigation && !clickedMenuButton) {
+        this.closeMobileMenu();
+      }
+    }
+  }
+
+  protected onDocumentEscape(event: Event): void {
+    if (this.themeMenuOpen()) {
+      event.preventDefault();
       this.closeThemeMenu();
+      this.themeButton()?.nativeElement.focus();
+      return;
+    }
+
+    if (this.mobileMenuOpen()) {
+      event.preventDefault();
+      this.closeMobileMenu();
+      this.menuButton()?.nativeElement.focus();
     }
   }
 

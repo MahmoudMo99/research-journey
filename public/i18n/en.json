@@ -32,7 +32,8 @@
     "closeMenu": "Close menu",
     "navigation": "Main navigation",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "backToTop": "Back to top"
   },
   "footer": {
     "description": "A personal journey through research, discovery, and academic growth.",
@@ -117,6 +118,7 @@
     "loading": "Loading research updates...",
     "error": "Research updates are currently unavailable.",
     "empty": "Research updates will appear here.",
+    "readingTime": "{{minutes}} min read",
     "categories": {
       "update": "Update",
       "reflection": "Reflection",
@@ -150,7 +152,8 @@
       "notFoundDescription": "The entry you are looking for may have been removed or the link may be incorrect.",
       "loading": "Loading journal entry...",
       "error": "This journal entry is currently unavailable.",
-      "readEntry": "Read: {{title}}"
+      "readEntry": "Read: {{title}}",
+      "readingProgress": "Reading progress"
     }
   },
   "about": {
@@ -195,5 +198,13 @@
       "title": "Research Journal",
       "description": "Research notes, reflections, discoveries, and lessons from Mahmoud Mohamed's master's research journey."
     }
+  },
+  "notFound": {
+    "eyebrow": "Page not found",
+    "title": "A little off the roadmap.",
+    "description": "The page you're looking for may have moved or doesn't exist. Let's get you back on track.",
+    "backHome": "Back to Home",
+    "exploreJourney": "Explore Journey",
+    "seoTitle": "404 — Page Not Found"
   }
 }

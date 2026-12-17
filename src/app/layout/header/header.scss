@@ -183,7 +183,23 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  animation: dropdown-enter 160ms ease-out;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-5px);
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
 }
 
 .dropdown-label {
@@ -260,30 +276,6 @@
   display: none;
 }
 
-@keyframes dropdown-enter {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes mobile-nav-enter {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (max-width: 900px) {
   .header {
     position: relative;
@@ -308,7 +300,7 @@
     position: absolute;
     inset-inline: var(--container-padding);
     inset-block-start: calc(100% + 16px);
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-1);
@@ -322,9 +314,21 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
 
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.98);
+
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 200ms;
+
     &.is-open {
-      display: flex;
-      animation: mobile-nav-enter 200ms ease-out;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
   }
 
@@ -405,5 +409,39 @@
 @media (max-width: 350px) {
   .brand-content {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation,
+  .theme-dropdown,
+  .theme-chevron {
+    transition: none;
+  }
+}
+
+// Article reading progress
+.reading-progress {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+
+  display: flex;
+  height: 3px;
+
+  background: var(--color-border);
+  pointer-events: none;
+}
+
+.reading-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 100ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-fill {
+    transition: none;
   }
 }

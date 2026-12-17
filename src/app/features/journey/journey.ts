@@ -12,12 +12,13 @@ import { TimelineEventType } from '../../core/models/research.model';
 import { LanguageService } from '../../core/services/language.service';
 import { ResearchService } from '../../core/services/research.service';
 import { SeoService } from '../../core/services/seo.service';
+import { Skeleton } from '../../shared/components/skeleton/skeleton';
 import { formatResearchDate } from '../../shared/utils/research-date.util';
 type JourneyFilter = 'all' | TimelineEventType;
 
 @Component({
   selector: 'app-journey',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, Skeleton],
   templateUrl: './journey.html',
   styleUrl: './journey.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

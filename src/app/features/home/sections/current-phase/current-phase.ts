@@ -4,10 +4,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { LanguageService } from '../../../../core/services/language.service';
 import { ResearchService } from '../../../../core/services/research.service';
+import { Skeleton } from '../../../../shared/components/skeleton/skeleton';
 
 @Component({
   selector: 'app-current-phase',
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, Skeleton],
   templateUrl: './current-phase.html',
   styleUrl: './current-phase.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

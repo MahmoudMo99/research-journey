@@ -21,15 +21,17 @@
       </a>
 
       @if (journal.state().status === 'loading') {
-        <p class="feedback-message" role="status">
+        <p class="skeleton-status" role="status">
           {{ 'journal.details.loading' | translate }}
         </p>
+
+        <app-skeleton variant="article" />
       } @else if (journal.state().status === 'error') {
         <p class="feedback-message" role="status">
           {{ 'journal.details.error' | translate }}
         </p>
       } @else if (entry(); as article) {
-        <article class="journal-article">
+        <article #articleElement class="journal-article">
           <header class="article-header">
             <div class="article-meta">
               <span class="article-category">
@@ -41,6 +43,14 @@
               <time [attr.datetime]="article.date">
                 {{ formatDate(article.date, lang()) }}
               </time>
+
+              <span class="meta-dot" aria-hidden="true"></span>
+
+              <span class="reading-time">
+                <svg lucideClock [size]="15" aria-hidden="true"></svg>
+
+                {{ 'journal.readingTime' | translate: { minutes: readingTime() } }}
+              </span>
             </div>
 
             <h1 class="article-title">

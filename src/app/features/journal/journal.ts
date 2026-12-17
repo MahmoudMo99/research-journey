@@ -13,11 +13,12 @@ import { JournalService } from '../../core/services/journal.service';
 import { LanguageService } from '../../core/services/language.service';
 import { SeoService } from '../../core/services/seo.service';
 import { JournalCard } from '../../shared/components/journal-card/journal-card';
+import { Skeleton } from '../../shared/components/skeleton/skeleton';
 type JournalFilter = 'all' | JournalCategory;
 
 @Component({
   selector: 'app-journal',
-  imports: [TranslatePipe, JournalCard],
+  imports: [TranslatePipe, JournalCard, Skeleton],
   templateUrl: './journal.html',
   styleUrl: './journal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

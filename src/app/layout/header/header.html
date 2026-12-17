@@ -1,4 +1,4 @@
-<header class="header" (keydown.escape)="mobileMenuOpen() && menuButton.focus(); closeMobileMenu()">
+<header class="header">
   <div class="container header-inner">
     <a class="brand" routerLink="/" (click)="closeMobileMenu()">
       <div class="brand-mark" dir="ltr" aria-hidden="true">
@@ -17,6 +17,7 @@
     </a>
 
     <nav
+      #mainNavigation
       id="main-navigation"
       class="navigation"
       [class.is-open]="mobileMenuOpen()"
@@ -39,19 +40,14 @@
     </nav>
 
     <div class="header-actions">
-      <div
-        #themeControl
-        class="theme-control"
-        (focusout)="onThemeFocusOut($event, themeControl)"
-        (keydown.escape)="$event.stopPropagation(); closeThemeMenu(); themeButton.focus()"
-      >
+      <div #themeControl class="theme-control" (focusout)="onThemeFocusOut($event, themeControl)">
         <button
           #themeButton
           type="button"
           class="theme-trigger"
           [class.is-active]="themeMenuOpen()"
           [attr.aria-expanded]="themeMenuOpen()"
-          [attr.aria-controls]="themeMenuOpen() ? 'theme-dropdown' : null"
+          aria-controls="theme-dropdown"
           [attr.aria-label]="'common.theme' | translate"
           (click)="toggleThemeMenu()"
         >
@@ -78,63 +74,63 @@
           ></svg>
         </button>
 
-        @if (themeMenuOpen()) {
-          <div
-            id="theme-dropdown"
-            class="theme-dropdown"
-            role="group"
-            [attr.aria-label]="'common.theme' | translate"
-          >
-            <span class="dropdown-label">
-              {{ 'common.theme' | translate }}
-            </span>
+        <div
+          id="theme-dropdown"
+          class="theme-dropdown"
+          [class.is-open]="themeMenuOpen()"
+          [attr.inert]="themeMenuOpen() ? null : ''"
+          role="group"
+          [attr.aria-label]="'common.theme' | translate"
+        >
+          <span class="dropdown-label">
+            {{ 'common.theme' | translate }}
+          </span>
 
-            @for (mode of themeModes; track mode) {
-              <button
-                type="button"
-                class="theme-option"
-                [class.selected]="themeService.mode() === mode"
-                [attr.aria-pressed]="themeService.mode() === mode"
-                (click)="changeTheme(mode); themeButton.focus()"
-              >
-                @switch (mode) {
-                  @case ('light') {
-                    <svg lucideSun [size]="17" aria-hidden="true"></svg>
-                  }
-
-                  @case ('dark') {
-                    <svg lucideMoon [size]="17" aria-hidden="true"></svg>
-                  }
-
-                  @case ('system') {
-                    <svg lucideMonitor [size]="17" aria-hidden="true"></svg>
-                  }
+          @for (mode of themeModes; track mode) {
+            <button
+              type="button"
+              class="theme-option"
+              [class.selected]="themeService.mode() === mode"
+              [attr.aria-pressed]="themeService.mode() === mode"
+              (click)="changeTheme(mode); themeButton.focus()"
+            >
+              @switch (mode) {
+                @case ('light') {
+                  <svg lucideSun [size]="17" aria-hidden="true"></svg>
                 }
 
-                <span class="option-label">
-                  {{ 'theme.' + mode | translate }}
-                </span>
-
-                @if (themeService.mode() === mode) {
-                  <svg
-                    class="theme-check"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m5 12 4 4L19 6" />
-                  </svg>
+                @case ('dark') {
+                  <svg lucideMoon [size]="17" aria-hidden="true"></svg>
                 }
-              </button>
-            }
-          </div>
-        }
+
+                @case ('system') {
+                  <svg lucideMonitor [size]="17" aria-hidden="true"></svg>
+                }
+              }
+
+              <span class="option-label">
+                {{ 'theme.' + mode | translate }}
+              </span>
+
+              @if (themeService.mode() === mode) {
+                <svg
+                  class="theme-check"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+              }
+            </button>
+          }
+        </div>
       </div>
 
       <span class="actions-divider" aria-hidden="true"></span>
@@ -168,3 +164,18 @@
     </div>
   </div>
 </header>
+
+@let progress = readingProgress.progress();
+
+@if (progress !== null) {
+  <div
+    class="reading-progress"
+    role="progressbar"
+    [attr.aria-label]="'journal.details.readingProgress' | translate"
+    [attr.aria-valuenow]="progress"
+    aria-valuemin="0"
+    aria-valuemax="100"
+  >
+    <span class="reading-progress-fill" [style.width.%]="progress"></span>
+  </div>
+}

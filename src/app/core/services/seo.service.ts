@@ -42,6 +42,21 @@ export class SeoService {
     );
   }
 
+  setNotFound(): void {
+    const language = this.languageService.language();
+    const name = this.translate.instant('brand.name');
+
+    this.applyMetadata(
+      {
+        title: `${this.translate.instant('notFound.seoTitle')} | ${name}`,
+        description: this.translate.instant('notFound.description'),
+        path: '',
+        noIndex: true,
+      },
+      language,
+    );
+  }
+
   setArticle(
     entry: JournalEntry | null,
     slug: string | null,

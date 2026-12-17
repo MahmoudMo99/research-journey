@@ -1,0 +1,31 @@
+<section class="not-found" aria-labelledby="not-found-title">
+  <div class="container">
+    <div class="not-found-content">
+      <span class="error-code" aria-hidden="true" dir="ltr"> 404 </span>
+
+      <span class="section-eyebrow">
+        {{ 'notFound.eyebrow' | translate }}
+      </span>
+
+      <h1 id="not-found-title">
+        {{ 'notFound.title' | translate }}
+      </h1>
+
+      <p class="error-description">
+        {{ 'notFound.description' | translate }}
+      </p>
+
+      <div class="error-actions">
+        <a class="error-button primary-button" routerLink="/">
+          <svg lucideHouse [size]="18" aria-hidden="true"></svg>
+
+          {{ 'notFound.backHome' | translate }}
+        </a>
+
+        <a class="error-button secondary-button" routerLink="/journey">
+          {{ 'notFound.exploreJourney' | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

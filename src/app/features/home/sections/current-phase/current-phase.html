@@ -121,9 +121,11 @@
         }
       </div>
     } @else if (research.state().status === 'loading') {
-      <p class="feedback-message" role="status">
+      <p class="skeleton-status" role="status">
         {{ 'progress.loading' | translate }}
       </p>
+
+      <app-skeleton variant="card" />
     } @else {
       <p class="feedback-message" role="status">
         {{ 'progress.error' | translate }}

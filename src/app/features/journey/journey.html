@@ -17,9 +17,28 @@
 <section class="journey-section">
   <div class="container">
     @if (research.state().status === 'loading') {
-      <p class="feedback-message" role="status">
+      <p class="skeleton-status" role="status">
         {{ 'journey.loading' | translate }}
       </p>
+
+      <div class="journey-grid" aria-hidden="true">
+        <div class="journey-sidebar">
+          <app-skeleton variant="roadmap" />
+          <app-skeleton variant="event" />
+        </div>
+
+        <div class="timeline-area">
+          <ol class="timeline-list">
+            @for (item of [1, 2, 3]; track item) {
+              <li class="timeline-item">
+                <span class="timeline-marker"></span>
+
+                <app-skeleton variant="event" />
+              </li>
+            }
+          </ol>
+        </div>
+      </div>
     } @else if (research.state().status === 'error') {
       <p class="feedback-message" role="status">
         {{ 'journey.error' | translate }}

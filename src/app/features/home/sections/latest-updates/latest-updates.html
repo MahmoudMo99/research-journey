@@ -13,9 +13,15 @@
     </div>
 
     @if (journal.state().status === 'loading') {
-      <p class="feedback-message" role="status">
+      <p class="skeleton-status" role="status">
         {{ 'journal.loading' | translate }}
       </p>
+
+      <div class="updates-grid" aria-hidden="true">
+        @for (item of [1, 2, 3]; track item) {
+          <app-skeleton variant="card" />
+        }
+      </div>
     } @else if (journal.state().status === 'error') {
       <p class="feedback-message" role="status">
         {{ 'journal.error' | translate }}
