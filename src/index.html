@@ -3,22 +3,35 @@
   <head>
     <meta charset="utf-8" />
 
+    <meta name="color-scheme" content="light dark" />
+
     <style>
       html {
         color-scheme: light;
-        background-color: var(--color-bg, #f7f8f5);
+        --initial-bg: #f7f8f5;
+        --initial-text: #182c27;
       }
 
       html[data-theme='dark'] {
         color-scheme: dark;
-        background-color: var(--color-bg, #101b19);
+        --initial-bg: #101b19;
+        --initial-text: #e9f1eb;
       }
 
       @media (prefers-color-scheme: dark) {
         html:not([data-theme]) {
           color-scheme: dark;
-          background-color: var(--color-bg, #101b19);
+          --initial-bg: #101b19;
+          --initial-text: #e9f1eb;
         }
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background-color: var(--color-bg, var(--initial-bg));
+        color: var(--color-text, var(--initial-text));
       }
     </style>
 

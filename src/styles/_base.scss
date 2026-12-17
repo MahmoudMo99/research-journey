@@ -1,6 +1,9 @@
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
+}
+
+html.app-ready body {
   transition:
     background-color var(--transition-normal),
     color var(--transition-normal);
