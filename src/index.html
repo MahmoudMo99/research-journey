@@ -3,6 +3,25 @@
   <head>
     <meta charset="utf-8" />
 
+    <style>
+      html {
+        color-scheme: light;
+        background-color: var(--color-bg, #f7f8f5);
+      }
+
+      html[data-theme='dark'] {
+        color-scheme: dark;
+        background-color: var(--color-bg, #101b19);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) {
+          color-scheme: dark;
+          background-color: var(--color-bg, #101b19);
+        }
+      }
+    </style>
+
     <script>
       (() => {
         let mode = 'system';
