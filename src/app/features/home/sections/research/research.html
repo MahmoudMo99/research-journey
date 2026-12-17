@@ -1,0 +1,117 @@
+<section id="research" class="section research-section" aria-labelledby="research-title">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-eyebrow">
+        {{ 'research.eyebrow' | translate }}
+      </span>
+
+      <h2 id="research-title">
+        {{ 'research.title' | translate }}
+      </h2>
+
+      <p>{{ 'research.description' | translate }}</p>
+    </div>
+
+    <div class="research-grid">
+      @for (task of tasks; track task.id) {
+        <article class="research-card">
+          <div class="card-header">
+            <div class="task-icon">
+              @switch (task.id) {
+                @case ('detection') {
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                }
+
+                @case ('selection') {
+                  <svg
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m3 6 2 2 4-4" />
+                    <path d="M11 6h10" />
+                    <path d="m3 13 2 2 4-4" />
+                    <path d="M11 13h10" />
+                    <path d="M11 20h10" />
+                    <path d="M5 20h.01" />
+                  </svg>
+                }
+              }
+            </div>
+
+            <span class="task-number" aria-hidden="true">
+              {{ task.number }}
+            </span>
+          </div>
+
+          <h3 class="task-title">
+            {{ task.translationKey + '.title' | translate }}
+          </h3>
+
+          <p class="task-description">
+            {{ task.translationKey + '.description' | translate }}
+          </p>
+
+          <div class="card-footer">
+            <span class="task-dot" aria-hidden="true"></span>
+
+            <span>
+              {{ 'research.coreTask' | translate }}
+            </span>
+
+            <span aria-hidden="true">·</span>
+
+            <span>
+              {{ task.translationKey + '.type' | translate }}
+            </span>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="research-goal">
+      <div class="goal-icon">
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </svg>
+      </div>
+
+      <div class="goal-content">
+        <h3>{{ 'research.goal.title' | translate }}</h3>
+
+        <p>{{ 'research.goal.description' | translate }}</p>
+      </div>
+    </div>
+  </div>
+</section>

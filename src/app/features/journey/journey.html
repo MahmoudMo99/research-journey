@@ -1,0 +1,185 @@
+<section class="page-intro" aria-labelledby="journey-title">
+  <div class="container">
+    <div class="intro-content">
+      <span class="section-eyebrow">
+        {{ 'journey.eyebrow' | translate }}
+      </span>
+
+      <h1 id="journey-title">
+        {{ 'journey.title' | translate }}
+      </h1>
+
+      <p>{{ 'journey.description' | translate }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="journey-section">
+  <div class="container">
+    @if (research.state().status === 'loading') {
+      <p class="feedback-message" role="status">
+        {{ 'journey.loading' | translate }}
+      </p>
+    } @else if (research.state().status === 'error') {
+      <p class="feedback-message" role="status">
+        {{ 'journey.error' | translate }}
+      </p>
+    } @else {
+      <div class="journey-grid">
+        <aside class="journey-sidebar" aria-labelledby="roadmap-title">
+          <div class="roadmap-card">
+            <div class="roadmap-heading">
+              <h2 id="roadmap-title">
+                {{ 'journey.roadmap' | translate }}
+              </h2>
+
+              <p>
+                {{ 'journey.roadmapDescription' | translate }}
+              </p>
+            </div>
+
+            @if (research.currentPhase(); as current) {
+              <ol class="roadmap-list">
+                @for (phase of current.phases; track phase.id; let i = $index) {
+                  <li
+                    class="roadmap-item"
+                    [class.completed]="i < current.index"
+                    [class.current]="i === current.index"
+                    [attr.aria-current]="i === current.index ? 'step' : null"
+                  >
+                    <div class="phase-marker" aria-hidden="true">
+                      @if (i < current.index) {
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="m5 12 4 4L19 6" />
+                        </svg>
+                      } @else {
+                        <span>{{ i + 1 }}</span>
+                      }
+                    </div>
+
+                    <div class="phase-info">
+                      <h3>{{ phase.title[lang()] }}</h3>
+
+                      <span class="phase-status">
+                        {{ 'common.' + getPhaseStatus(i, current.index) | translate }}
+                      </span>
+                    </div>
+                  </li>
+                }
+              </ol>
+            } @else {
+              <p class="feedback-message">
+                {{ 'progress.error' | translate }}
+              </p>
+            }
+          </div>
+
+          @if (research.currentPhase()?.nextMilestone; as milestone) {
+            <div class="next-milestone">
+              <div class="milestone-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 22V4m0 0c4-3 8 3 12 0l4-1v11l-4 1c-4 3-8-3-12 0" />
+                </svg>
+              </div>
+
+              <span class="milestone-label">
+                {{ 'progress.nextMilestone' | translate }}
+              </span>
+
+              <h3>{{ milestone.title[lang()] }}</h3>
+
+              <p>
+                {{ 'progress.target' | translate }}:
+                {{ milestone.targetDate[lang()] }}
+              </p>
+            </div>
+          }
+        </aside>
+
+        <div class="timeline-area" aria-labelledby="timeline-title">
+          <div class="timeline-heading">
+            <div>
+              <h2 id="timeline-title">
+                {{ 'journey.timeline' | translate }}
+              </h2>
+
+              <p>{{ 'journey.timelineDescription' | translate }}</p>
+            </div>
+
+            <span class="event-count" role="status">
+              {{ 'journey.eventCount' | translate: { count: filteredEntries().length } }}
+            </span>
+          </div>
+
+          <div
+            class="timeline-filters"
+            role="group"
+            [attr.aria-label]="'journey.filterLabel' | translate"
+          >
+            @for (filter of filters(); track filter) {
+              <button
+                type="button"
+                class="filter-button"
+                [class.active]="activeFilter() === filter"
+                [attr.aria-pressed]="activeFilter() === filter"
+                (click)="selectFilter(filter)"
+              >
+                {{
+                  (filter === 'all' ? 'journey.allEvents' : 'milestones.types.' + filter)
+                    | translate
+                }}
+              </button>
+            }
+          </div>
+
+          <ol class="timeline-list">
+            @for (entry of filteredEntries(); track entry.id) {
+              <li class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+
+                <article class="event-card">
+                  <div class="event-meta">
+                    <time [attr.datetime]="entry.date">
+                      {{ formatDate(entry.date, lang()) }}
+                    </time>
+
+                    <span class="event-category">
+                      {{ 'milestones.types.' + entry.type | translate }}
+                    </span>
+                  </div>
+
+                  <h3>{{ entry.title[lang()] }}</h3>
+
+                  <p>{{ entry.description[lang()] }}</p>
+                </article>
+              </li>
+            } @empty {
+              <li class="feedback-message">
+                {{ 'journey.empty' | translate }}
+              </li>
+            }
+          </ol>
+        </div>
+      </div>
+    }
+  </div>
+</section>

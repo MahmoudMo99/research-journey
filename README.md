@@ -1,59 +1,79 @@
-# ResearchJourney
+# Mahmoud Mohamed | Research Journey
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+A bilingual academic website documenting my master's research journey in artificial intelligence, Arabic NLP, and the factual reliability of large language models.
 
-## Development server
+Built with Angular and TypeScript, the platform combines a modern academic identity with a scalable, data-driven frontend architecture.
 
-To start a local development server, run:
+## Research Focus
 
-```bash
-ng serve
+- Hallucination Detection in Arabic Question Answering
+- Factual Answer Selection
+- Factual Reliability of Large Language Models
+- Arabic Natural Language Processing
+
+## Features
+
+- Dynamic research roadmap and academic milestones
+- Interactive research timeline with category filtering
+- Research journal with search and filtering
+- Individual journal entries with shareable URLs
+- English and Arabic localization with RTL support
+- Light, dark, and system theme modes
+- Responsive layouts across mobile, tablet, and desktop
+- Dynamic page metadata and social sharing support
+
+## Tech Stack
+
+- Angular
+- TypeScript
+- SCSS
+- Angular Signals
+- RxJS
+- ngx-translate
+- Lucide Icons
+
+## Architecture
+
+The application follows a modular, feature-based architecture with a clear separation between core services, shared components, layouts, and features.
+
+```text
+src/app/
+├── core/
+├── shared/
+├── layout/
+└── features/
+    ├── home/
+    ├── journey/
+    └── journal/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Research content is managed through bilingual JSON files, allowing milestones and journal entries to be updated independently of the UI.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting Started
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200`.
+
+### Production Build
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+## Author
 
-To build the project run:
+**Mahmoud Mohamed**
 
-```bash
-ng build
-```
+Software Engineer & Master's Researcher
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- [Portfolio](https://mahmoud-mohamed-portfolio.vercel.app/)
+- [LinkedIn](https://www.linkedin.com/in/mahmoud-mo-mahmoud/)
+- [GitHub](https://github.com/MahmoudMo99)
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Documenting the journey, not just the destination.

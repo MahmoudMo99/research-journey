@@ -1,0 +1,109 @@
+:host {
+  display: block;
+}
+
+.updates-section {
+  background: var(--color-surface-secondary);
+  border-block: 1px solid var(--color-border);
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-block-end: var(--space-10);
+
+  p {
+    max-width: 700px;
+    color: var(--color-text-secondary);
+    line-height: 1.85;
+  }
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-6);
+}
+
+.section-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: var(--space-6);
+}
+
+.journal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal);
+
+  &:hover {
+    background: var(--color-bg);
+    border-color: var(--color-primary);
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.feedback-message {
+  padding: var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+:host-context([dir='rtl']) {
+  .directional-icon {
+    transform: scaleX(-1);
+  }
+}
+
+@media (max-width: 1100px) {
+  .updates-grid {
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 900px) {
+  .updates-grid {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 650px) {
+  .section-heading {
+    margin-block-end: var(--space-6);
+
+    p {
+      font-size: var(--text-sm);
+    }
+  }
+
+  .updates-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-actions {
+    margin-block-start: var(--space-4);
+  }
+
+  .journal-link {
+    width: 100%;
+  }
+}

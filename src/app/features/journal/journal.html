@@ -1,0 +1,131 @@
+<section class="page-intro" aria-labelledby="journal-title">
+  <div class="container">
+    <div class="intro-content">
+      <span class="section-eyebrow">
+        {{ 'journal.archive.eyebrow' | translate }}
+      </span>
+
+      <h1 id="journal-title">
+        {{ 'journal.archive.title' | translate }}
+      </h1>
+
+      <p>{{ 'journal.archive.description' | translate }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="journal-section" aria-labelledby="archive-title">
+  <div class="container">
+    @if (journal.state().status === 'loading') {
+      <p class="feedback-message" role="status">
+        {{ 'journal.loading' | translate }}
+      </p>
+    } @else if (journal.state().status === 'error') {
+      <p class="feedback-message" role="status">
+        {{ 'journal.error' | translate }}
+      </p>
+    } @else {
+      <div class="archive-heading">
+        <h2 id="archive-title">
+          {{ 'journal.archive.heading' | translate }}
+        </h2>
+
+        <span class="entry-count" role="status">
+          {{ 'journal.archive.entryCount' | translate: { count: filteredEntries().length } }}
+        </span>
+      </div>
+
+      <div class="journal-toolbar">
+        <div class="journal-search">
+          <svg
+            class="search-icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+
+          <input
+            #searchInput
+            type="search"
+            autocomplete="off"
+            [value]="searchQuery()"
+            [placeholder]="'journal.archive.search' | translate"
+            [attr.aria-label]="'journal.archive.searchLabel' | translate"
+            (input)="searchQuery.set(searchInput.value)"
+          />
+        </div>
+
+        <div
+          class="journal-filters"
+          role="group"
+          [attr.aria-label]="'journal.archive.filterLabel' | translate"
+        >
+          @for (filter of filters(); track filter) {
+            <button
+              type="button"
+              class="filter-button"
+              [class.active]="activeFilter() === filter"
+              [attr.aria-pressed]="activeFilter() === filter"
+              (click)="selectFilter(filter)"
+            >
+              {{
+                (filter === 'all' ? 'journal.archive.allEntries' : 'journal.categories.' + filter)
+                  | translate
+              }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (filteredEntries().length) {
+        <div class="journal-grid">
+          @for (entry of filteredEntries(); track entry.slug) {
+            <app-journal-card [entry]="entry" />
+          }
+        </div>
+      } @else if (journal.entries().length) {
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4M9 9l4 4m0-4-4 4" />
+            </svg>
+          </div>
+
+          <h3>{{ 'journal.archive.noResults' | translate }}</h3>
+
+          <p>
+            {{ 'journal.archive.noResultsDescription' | translate }}
+          </p>
+
+          <button type="button" class="reset-button" (click)="clearFilters(); searchInput.focus()">
+            {{ 'journal.archive.clearFilters' | translate }}
+          </button>
+        </div>
+      } @else {
+        <p class="feedback-message" role="status">
+          {{ 'journal.empty' | translate }}
+        </p>
+      }
+    }
+  </div>
+</section>

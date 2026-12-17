@@ -1,0 +1,199 @@
+{
+  "brand": {
+    "name": "Mahmoud Mohamed",
+    "title": "Research Journey"
+  },
+  "nav": {
+    "home": "Home",
+    "research": "Research",
+    "journey": "Journey",
+    "journal": "Journal",
+    "about": "About"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "en": "English",
+    "ar": "العربية"
+  },
+  "common": {
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "upcoming": "Upcoming",
+    "readMore": "Read More",
+    "viewAll": "View All",
+    "portfolio": "Developer Portfolio",
+    "language": "Language",
+    "theme": "Theme",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "navigation": "Main navigation",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "footer": {
+    "description": "A personal journey through research, discovery, and academic growth.",
+    "explore": "Explore",
+    "elsewhere": "Elsewhere",
+    "navigation": "Footer navigation",
+    "copyright": "© {{year}} Mahmoud Mohamed. All rights reserved.",
+    "tagline": "Research. Learn. Evolve.",
+    "opensInNewTab": "Opens in a new tab"
+  },
+  "hero": {
+    "eyebrow": "My Master's Research Journey",
+    "title": "Towards more reliable",
+    "highlight": "Arabic AI.",
+    "description": "I'm Mahmoud Mohamed, a software engineer exploring the factual reliability of Arabic large language models.",
+    "subtitle": "Documenting the process, discoveries, challenges, and progress along the way.",
+    "exploreJourney": "Explore my journey",
+    "viewJournal": "Research journal",
+    "role": "Software Engineer · Researcher",
+    "imageAlt": "Portrait of Mahmoud Mohamed",
+    "topics": {
+      "ai": "Artificial Intelligence",
+      "nlp": "Arabic NLP",
+      "llms": "Large Language Models"
+    }
+  },
+  "progress": {
+    "eyebrow": "The journey so far",
+    "title": "Where I am now.",
+    "description": "A snapshot of my current research phase and the next academic milestone.",
+    "chapter": "Chapter",
+    "nextMilestone": "Next milestone",
+    "target": "Target",
+    "viewJourney": "View full research journey",
+    "loading": "Loading research progress...",
+    "error": "Research progress is currently unavailable."
+  },
+  "research": {
+    "eyebrow": "Research Focus",
+    "title": "Beyond fluent answers.",
+    "description": "Language models can generate convincing answers, but fluency does not always guarantee factual correctness. My research explores this challenge in Arabic question answering.",
+    "coreTask": "Core task",
+    "tasks": {
+      "detection": {
+        "title": "Hallucination Detection",
+        "description": "Identifying whether an AI-generated Arabic answer contains factually incorrect information.",
+        "type": "Detection"
+      },
+      "selection": {
+        "title": "Factual Answer Selection",
+        "description": "Identifying the factually correct answer from a set of candidate answers.",
+        "type": "Selection"
+      }
+    },
+    "goal": {
+      "title": "The research goal",
+      "description": "Contributing towards more factually reliable Arabic AI systems."
+    }
+  },
+  "milestones": {
+    "eyebrow": "Research Milestones",
+    "title": "Every step matters.",
+    "description": "A collection of meaningful moments shaping my academic journey.",
+    "viewTimeline": "Explore the full timeline",
+    "loading": "Loading research milestones...",
+    "error": "Research milestones are currently unavailable.",
+    "empty": "Research milestones will appear here.",
+    "types": {
+      "research": "Research",
+      "decision": "Decision",
+      "planning": "Planning",
+      "achievement": "Achievement",
+      "experiment": "Experiment",
+      "publication": "Publication"
+    }
+  },
+  "journal": {
+    "eyebrow": "Research Journal",
+    "title": "Notes along the way.",
+    "description": "Reflections, discoveries, and lessons from my ongoing research journey.",
+    "viewAll": "Explore the research journal",
+    "loading": "Loading research updates...",
+    "error": "Research updates are currently unavailable.",
+    "empty": "Research updates will appear here.",
+    "categories": {
+      "update": "Update",
+      "reflection": "Reflection",
+      "learning": "Learning",
+      "experiment": "Experiment",
+      "publication": "Publication"
+    },
+    "archive": {
+      "eyebrow": "The research journal",
+      "title": "Thinking out loud.",
+      "description": "A collection of research notes, reflections, discoveries, and lessons learned along the way.",
+      "heading": "Journal archive",
+      "allEntries": "All entries",
+      "search": "Search the journal...",
+      "searchLabel": "Search journal entries",
+      "filterLabel": "Filter journal entries",
+      "entryCount": "Entries: {{count}}",
+      "noResults": "No matching entries",
+      "noResultsDescription": "Try another keyword or category.",
+      "clearFilters": "Clear filters"
+    },
+    "details": {
+      "backToJournal": "Back to journal",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied",
+      "copyError": "Unable to copy. You can copy the URL from your browser.",
+      "navigation": "Explore more journal entries",
+      "previousEntry": "Previous entry",
+      "nextEntry": "Next entry",
+      "notFoundTitle": "Journal entry not found.",
+      "notFoundDescription": "The entry you are looking for may have been removed or the link may be incorrect.",
+      "loading": "Loading journal entry...",
+      "error": "This journal entry is currently unavailable.",
+      "readEntry": "Read: {{title}}"
+    }
+  },
+  "about": {
+    "eyebrow": "Behind the research",
+    "title": "An engineer with a research mindset.",
+    "description": "I'm Mahmoud Mohamed, a software engineer and master's researcher with an interest in artificial intelligence and Arabic natural language processing.",
+    "philosophy": "I believe in combining engineering practices with scientific thinking to build solutions that are reliable, meaningful, and reproducible.",
+    "journey": "This website is a space to document my academic journey, share what I learn, and reflect on the process of becoming a better researcher.",
+    "role": "Software Engineer & Researcher",
+    "background": {
+      "engineering": "Software Engineering",
+      "research": "Master's Research",
+      "interests": "AI & Arabic NLP"
+    },
+    "connect": "Connect with me"
+  },
+  "journey": {
+    "eyebrow": "The research journey",
+    "title": "Progress, one step at a time.",
+    "description": "Documenting the milestones, decisions, and discoveries that shape my master's research.",
+    "roadmap": "Research roadmap",
+    "roadmapDescription": "The chapters of my academic journey.",
+    "timeline": "Research timeline",
+    "timelineDescription": "A chronological record of my research progress, from the latest developments to the earliest milestones.",
+    "allEvents": "All events",
+    "filterLabel": "Filter research events",
+    "eventCount": "Events: {{count}}",
+    "empty": "No research events found.",
+    "loading": "Loading the research journey...",
+    "error": "The research journey is currently unavailable."
+  },
+  "seo": {
+    "home": {
+      "title": "Research Journey",
+      "description": "Follow Mahmoud Mohamed's master's research journey in artificial intelligence, Arabic NLP, hallucination detection, and factual answer selection."
+    },
+    "journey": {
+      "title": "Research Journey & Milestones",
+      "description": "Explore the research roadmap, academic milestones, and progress of Mahmoud Mohamed's master's research in Arabic AI."
+    },
+    "journal": {
+      "title": "Research Journal",
+      "description": "Research notes, reflections, discoveries, and lessons from Mahmoud Mohamed's master's research journey."
+    }
+  }
+}

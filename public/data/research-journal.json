@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "a-new-chapter",
+    "date": "2026-12-15",
+    "category": "update",
+    "title": {
+      "en": "A new chapter in my research journey",
+      "ar": "فصل جديد في رحلتي البحثية"
+    },
+    "excerpt": {
+      "en": "Moving forward with a research direction focused on factual reliability in Arabic AI.",
+      "ar": "الانتقال إلى اتجاه بحثي يركز على موثوقية المعلومات في أنظمة الذكاء الاصطناعي العربية."
+    },
+    "content": [
+      {
+        "en": "After exploring several research directions and evaluating available datasets and related studies, I reached an important milestone in my master's research journey.",
+        "ar": "بعد استكشاف عدة اتجاهات بحثية وتقييم مجموعات البيانات المتاحة والدراسات السابقة، وصلت إلى محطة مهمة في رحلتي البحثية في الماجستير."
+      },
+      {
+        "en": "My research direction now focuses on hallucination detection and factual answer selection in Arabic question answering systems.",
+        "ar": "يركز اتجاهي البحثي الآن على اكتشاف الهلوسة وانتقاء الإجابات الصحيحة في أنظمة الإجابة عن الأسئلة باللغة العربية."
+      },
+      {
+        "en": "The next step is to develop a research proposal grounded in a focused literature review and a well-justified methodology.",
+        "ar": "تتمثل الخطوة القادمة في إعداد مقترح بحثي يستند إلى مراجعة متعمقة للدراسات السابقة ومنهجية ذات أساس علمي واضح."
+      }
+    ]
+  },
+  {
+    "slug": "from-exploration-to-research-direction",
+    "date": "2026-12-16",
+    "category": "reflection",
+    "title": {
+      "en": "From exploration to a focused research direction",
+      "ar": "من الاستكشاف إلى تحديد الاتجاه البحثي"
+    },
+    "excerpt": {
+      "en": "What I learned from evaluating research ideas, inspecting datasets, and assessing their feasibility.",
+      "ar": "ما تعلمته من تقييم الأفكار البحثية وفحص مجموعات البيانات ودراسة قابلية تنفيذها."
+    },
+    "content": [
+      {
+        "en": "Selecting a research topic involves more than identifying an interesting problem. It also requires understanding the available resources, previous work, and opportunities for meaningful contributions.",
+        "ar": "اختيار موضوع بحثي لا يقتصر على تحديد مشكلة مثيرة للاهتمام، بل يتطلب أيضًا فهم الموارد المتاحة والأعمال السابقة وفرص تقديم مساهمة علمية ذات قيمة."
+      },
+      {
+        "en": "Exploring different research directions highlighted the importance of dataset quality, evaluation protocols, reproducibility, and fair comparisons.",
+        "ar": "أبرز استكشاف الاتجاهات البحثية المختلفة أهمية جودة البيانات وبروتوكولات التقييم وقابلية إعادة إنتاج النتائج والمقارنات العادلة."
+      },
+      {
+        "en": "This feasibility study provided a clearer foundation for the next stage of my academic journey.",
+        "ar": "وفرت دراسة الجدوى البحثية أساسًا أكثر وضوحًا للمرحلة التالية من رحلتي الأكاديمية."
+      }
+    ]
+  }
+]

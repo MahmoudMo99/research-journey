@@ -1,0 +1,114 @@
+{
+  "currentPhaseId": "proposal",
+
+  "timeline": [
+    {
+      "id": "feasibility-study-completed",
+      "date": "2026-12",
+      "type": "research",
+      "title": {
+        "en": "Completing the feasibility study",
+        "ar": "استكمال دراسة الجدوى البحثية"
+      },
+      "description": {
+        "en": "Reviewing related studies, inspecting available datasets, and exploring five potential research directions to identify a feasible research topic.",
+        "ar": "مراجعة الدراسات السابقة، وفحص مجموعات البيانات المتاحة، واستكشاف خمسة اتجاهات بحثية محتملة لتحديد موضوع بحثي قابل للتنفيذ."
+      }
+    },
+    {
+      "id": "research-direction-approved",
+      "date": "2026-12-15",
+      "type": "decision",
+      "title": {
+        "en": "Research direction approved",
+        "ar": "الموافقة على الاتجاه البحثي"
+      },
+      "description": {
+        "en": "Following a discussion with my supervisor, the research direction was approved, focusing on hallucination detection and factual answer selection in Arabic question answering.",
+        "ar": "بعد مناقشة النتائج مع المشرف الأكاديمي، تمت الموافقة على الاتجاه البحثي الذي يركز على اكتشاف الهلوسة وانتقاء الإجابات الصحيحة في أنظمة الإجابة عن الأسئلة باللغة العربية."
+      }
+    },
+    {
+      "id": "research-proposal-preparation",
+      "date": "2026-12",
+      "type": "planning",
+      "title": {
+        "en": "Beginning the research proposal",
+        "ar": "بدء إعداد المقترح البحثي"
+      },
+      "description": {
+        "en": "Moving into the research proposal phase, with a focused literature review, research gap analysis, and methodology planning ahead of thesis registration.",
+        "ar": "الانتقال إلى مرحلة إعداد المقترح البحثي، والتي تشمل المراجعة المتعمقة للدراسات السابقة، وتحليل الفجوة البحثية، والتخطيط للمنهجية استعدادًا لتسجيل الرسالة."
+      }
+    }
+  ],
+
+  "phases": [
+    {
+      "id": "feasibility",
+      "title": {
+        "en": "Research Feasibility & Topic Selection",
+        "ar": "دراسة الجدوى واختيار الموضوع البحثي"
+      },
+      "description": {
+        "en": "Exploring research directions, reviewing related studies, and assessing available datasets to identify a feasible research direction.",
+        "ar": "استكشاف الاتجاهات البحثية ومراجعة الدراسات السابقة وتقييم البيانات المتاحة لتحديد اتجاه بحثي قابل للتنفيذ."
+      }
+    },
+    {
+      "id": "proposal",
+      "title": {
+        "en": "Research Proposal & Thesis Registration",
+        "ar": "إعداد المقترح البحثي وتسجيل الرسالة"
+      },
+      "description": {
+        "en": "Conducting a focused literature review, defining the research gap, and preparing the proposed methodology for the registration seminar.",
+        "ar": "إجراء مراجعة متعمقة للدراسات السابقة، وتحديد الفجوة البحثية، وإعداد المنهجية المقترحة استعدادًا لسيمنار التسجيل."
+      }
+    },
+    {
+      "id": "implementation",
+      "title": {
+        "en": "Methodology & Implementation",
+        "ar": "تطوير المنهجية والتنفيذ"
+      },
+      "description": {
+        "en": "Developing the proposed framework and establishing reproducible experimental pipelines.",
+        "ar": "تطوير إطار العمل المقترح وبناء آليات تجريبية قابلة لإعادة الإنتاج."
+      }
+    },
+    {
+      "id": "evaluation",
+      "title": {
+        "en": "Experiments & Evaluation",
+        "ar": "التجارب والتقييم"
+      },
+      "description": {
+        "en": "Conducting experiments, evaluating performance, and analyzing research findings.",
+        "ar": "إجراء التجارب وتقييم الأداء وتحليل النتائج البحثية."
+      }
+    },
+    {
+      "id": "thesis",
+      "title": {
+        "en": "Thesis Writing & Defense",
+        "ar": "كتابة الرسالة والمناقشة"
+      },
+      "description": {
+        "en": "Documenting research contributions, writing the thesis, and preparing for the final defense.",
+        "ar": "توثيق المساهمات البحثية وكتابة الرسالة والاستعداد للمناقشة النهائية."
+      }
+    }
+  ],
+
+  "nextMilestone": {
+    "title": {
+      "en": "Thesis Registration Seminar",
+      "ar": "سيمنار تسجيل رسالة الماجستير"
+    },
+    "targetDate": {
+      "en": "January 2027",
+      "ar": "يناير 2027"
+    }
+  }
+}

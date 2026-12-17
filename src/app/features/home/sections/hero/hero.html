@@ -1,0 +1,90 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+
+          {{ 'hero.eyebrow' | translate }}
+        </div>
+
+        <h1 id="hero-title" class="hero-title">
+          {{ 'hero.title' | translate }}
+
+          <span>
+            {{ 'hero.highlight' | translate }}
+          </span>
+        </h1>
+
+        <p class="hero-description">
+          {{ 'hero.description' | translate }}
+        </p>
+
+        <p class="hero-subtitle">
+          {{ 'hero.subtitle' | translate }}
+        </p>
+
+        <div class="hero-actions">
+          <a class="hero-button primary-button" routerLink="/journey">
+            {{ 'hero.exploreJourney' | translate }}
+
+            <svg
+              class="directional-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-7-7 7 7-7 7" />
+            </svg>
+          </a>
+
+          <a class="hero-button secondary-button" routerLink="/journal">
+            {{ 'hero.viewJournal' | translate }}
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <div class="portrait-card">
+          <div class="portrait-decoration" aria-hidden="true"></div>
+
+          <div class="portrait-frame">
+            <img
+              src="images/profile.jpg"
+              [alt]="'hero.imageAlt' | translate"
+              width="1404"
+              height="1056"
+              fetchpriority="high"
+            />
+          </div>
+
+          <figcaption class="portrait-caption">
+            <span class="portrait-name">
+              {{ 'brand.name' | translate }}
+            </span>
+
+            <span class="portrait-role">
+              {{ 'hero.role' | translate }}
+            </span>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+
+    <div class="research-topics">
+      @for (topic of topics; track topic) {
+        <span class="research-topic">
+          <span class="topic-dot" aria-hidden="true"></span>
+
+          {{ topic | translate }}
+        </span>
+      }
+    </div>
+  </div>
+</section>

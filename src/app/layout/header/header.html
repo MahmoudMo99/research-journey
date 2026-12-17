@@ -1,0 +1,170 @@
+<header class="header" (keydown.escape)="mobileMenuOpen() && menuButton.focus(); closeMobileMenu()">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" (click)="closeMobileMenu()">
+      <div class="brand-mark" dir="ltr" aria-hidden="true">
+        <span class="brand-monogram">MM<span>.</span></span>
+      </div>
+
+      <div class="brand-content">
+        <span class="brand-name">
+          {{ 'brand.name' | translate }}
+        </span>
+
+        <span class="brand-title">
+          {{ 'brand.title' | translate }}
+        </span>
+      </div>
+    </a>
+
+    <nav
+      id="main-navigation"
+      class="navigation"
+      [class.is-open]="mobileMenuOpen()"
+      [attr.aria-label]="'common.navigation' | translate"
+    >
+      @for (item of navigation; track item.path) {
+        <a
+          class="nav-link"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          ariaCurrentWhenActive="page"
+          (click)="closeMobileMenu()"
+        >
+          {{ item.label | translate }}
+
+          <svg lucideChevronRight class="nav-arrow" [size]="16" aria-hidden="true"></svg>
+        </a>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <div
+        #themeControl
+        class="theme-control"
+        (focusout)="onThemeFocusOut($event, themeControl)"
+        (keydown.escape)="$event.stopPropagation(); closeThemeMenu(); themeButton.focus()"
+      >
+        <button
+          #themeButton
+          type="button"
+          class="theme-trigger"
+          [class.is-active]="themeMenuOpen()"
+          [attr.aria-expanded]="themeMenuOpen()"
+          [attr.aria-controls]="themeMenuOpen() ? 'theme-dropdown' : null"
+          [attr.aria-label]="'common.theme' | translate"
+          (click)="toggleThemeMenu()"
+        >
+          @switch (themeService.mode()) {
+            @case ('light') {
+              <svg lucideSun [size]="18" aria-hidden="true"></svg>
+            }
+
+            @case ('dark') {
+              <svg lucideMoon [size]="18" aria-hidden="true"></svg>
+            }
+
+            @case ('system') {
+              <svg lucideMonitor [size]="18" aria-hidden="true"></svg>
+            }
+          }
+
+          <svg
+            lucideChevronDown
+            class="theme-chevron"
+            [class.rotated]="themeMenuOpen()"
+            [size]="12"
+            aria-hidden="true"
+          ></svg>
+        </button>
+
+        @if (themeMenuOpen()) {
+          <div
+            id="theme-dropdown"
+            class="theme-dropdown"
+            role="group"
+            [attr.aria-label]="'common.theme' | translate"
+          >
+            <span class="dropdown-label">
+              {{ 'common.theme' | translate }}
+            </span>
+
+            @for (mode of themeModes; track mode) {
+              <button
+                type="button"
+                class="theme-option"
+                [class.selected]="themeService.mode() === mode"
+                [attr.aria-pressed]="themeService.mode() === mode"
+                (click)="changeTheme(mode); themeButton.focus()"
+              >
+                @switch (mode) {
+                  @case ('light') {
+                    <svg lucideSun [size]="17" aria-hidden="true"></svg>
+                  }
+
+                  @case ('dark') {
+                    <svg lucideMoon [size]="17" aria-hidden="true"></svg>
+                  }
+
+                  @case ('system') {
+                    <svg lucideMonitor [size]="17" aria-hidden="true"></svg>
+                  }
+                }
+
+                <span class="option-label">
+                  {{ 'theme.' + mode | translate }}
+                </span>
+
+                @if (themeService.mode() === mode) {
+                  <svg
+                    class="theme-check"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4L19 6" />
+                  </svg>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <span class="actions-divider" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="language-button"
+        [attr.aria-label]="(languageService.isArabic() ? 'language.en' : 'language.ar') | translate"
+        (click)="languageService.toggleLanguage()"
+      >
+        <span [attr.lang]="languageService.isArabic() ? 'en' : 'ar'">
+          {{ languageService.isArabic() ? 'EN' : 'عربي' }}
+        </span>
+      </button>
+
+      <button
+        #menuButton
+        type="button"
+        class="menu-button"
+        aria-controls="main-navigation"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        [attr.aria-label]="(mobileMenuOpen() ? 'common.closeMenu' : 'common.openMenu') | translate"
+        (click)="toggleMobileMenu()"
+      >
+        @if (mobileMenuOpen()) {
+          <svg lucideX [size]="22" aria-hidden="true"></svg>
+        } @else {
+          <svg lucideMenu [size]="22" aria-hidden="true"></svg>
+        }
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,82 @@
+<article class="journal-card">
+  <div class="card-header">
+    <div class="card-icon" aria-hidden="true">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        @switch (entry().category) {
+          @case ('reflection') {
+            <path d="M12 20h9" />
+            <path d="m16 3 5 5L9 20l-6 1 1-6L16 3z" />
+          }
+
+          @case ('experiment') {
+            <path d="M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10" />
+          }
+
+          @case ('learning') {
+            <path d="m2 10 10-5 10 5-10 5-10-5z" />
+            <path d="M6 12v5c4 3 8 3 12 0v-5" />
+          }
+
+          @case ('publication') {
+            <path d="M5 4h11l3 3v13H5zM16 4v4h3M8 12h8M8 16h8" />
+          }
+
+          @default {
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 8h8M8 12h8M8 16h5" />
+          }
+        }
+      </svg>
+    </div>
+
+    <span class="card-category">
+      {{ 'journal.categories.' + entry().category | translate }}
+    </span>
+  </div>
+
+  <time class="card-date" [attr.datetime]="entry().date">
+    {{ formatDate(entry().date, lang()) }}
+  </time>
+
+  <h3 class="card-title">
+    {{ entry().title[lang()] }}
+  </h3>
+
+  <p class="card-description">
+    {{ entry().excerpt[lang()] }}
+  </p>
+
+  <div class="card-footer">
+    <a
+      class="read-link"
+      [routerLink]="['/journal', entry().slug]"
+      [attr.aria-label]="'journal.details.readEntry' | translate: { title: entry().title[lang()] }"
+    >
+      {{ 'common.readMore' | translate }}
+
+      <svg
+        class="directional-icon"
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14m-7-7 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</article>

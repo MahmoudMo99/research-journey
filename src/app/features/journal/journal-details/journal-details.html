@@ -1,0 +1,219 @@
+<section class="article-page">
+  <div class="container">
+    <div class="article-container">
+      <a class="back-link" routerLink="/journal">
+        <svg
+          class="back-icon"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5m7-7-7 7 7 7" />
+        </svg>
+
+        {{ 'journal.details.backToJournal' | translate }}
+      </a>
+
+      @if (journal.state().status === 'loading') {
+        <p class="feedback-message" role="status">
+          {{ 'journal.details.loading' | translate }}
+        </p>
+      } @else if (journal.state().status === 'error') {
+        <p class="feedback-message" role="status">
+          {{ 'journal.details.error' | translate }}
+        </p>
+      } @else if (entry(); as article) {
+        <article class="journal-article">
+          <header class="article-header">
+            <div class="article-meta">
+              <span class="article-category">
+                {{ 'journal.categories.' + article.category | translate }}
+              </span>
+
+              <span class="meta-dot" aria-hidden="true"></span>
+
+              <time [attr.datetime]="article.date">
+                {{ formatDate(article.date, lang()) }}
+              </time>
+            </div>
+
+            <h1 class="article-title">
+              {{ article.title[lang()] }}
+            </h1>
+
+            <p class="article-excerpt">
+              {{ article.excerpt[lang()] }}
+            </p>
+
+            <div class="article-toolbar">
+              <div class="article-author">
+                <img class="author-avatar" src="images/profile.jpg" alt="" width="48" height="48" />
+
+                <div class="author-info">
+                  <span class="author-name">
+                    {{ 'brand.name' | translate }}
+                  </span>
+
+                  <span class="author-role">
+                    {{ 'about.role' | translate }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="share-action">
+                <button
+                  type="button"
+                  class="share-button"
+                  [class.copied]="copyStatus() === 'copied'"
+                  (click)="copyLink()"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    @if (copyStatus() === 'copied') {
+                      <path d="m5 12 4 4L19 6" />
+                    } @else {
+                      <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+                      <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+                    }
+                  </svg>
+
+                  {{
+                    (copyStatus() === 'copied'
+                      ? 'journal.details.linkCopied'
+                      : 'journal.details.copyLink'
+                    ) | translate
+                  }}
+                </button>
+
+                <span class="visually-hidden" role="status">
+                  @if (copyStatus() === 'copied') {
+                    {{ 'journal.details.linkCopied' | translate }}
+                  }
+                </span>
+              </div>
+            </div>
+
+            @if (copyStatus() === 'error') {
+              <p class="copy-feedback" role="status">
+                {{ 'journal.details.copyError' | translate }}
+              </p>
+            }
+          </header>
+
+          <div class="article-content">
+            @for (paragraph of article.content; track $index) {
+              <p>{{ paragraph[lang()] }}</p>
+            }
+          </div>
+        </article>
+
+        @if (previousEntry() || nextEntry()) {
+          <nav
+            class="article-navigation"
+            [attr.aria-label]="'journal.details.navigation' | translate"
+          >
+            @if (previousEntry(); as previous) {
+              <a class="navigation-card previous-card" [routerLink]="['/journal', previous.slug]">
+                <span class="navigation-label">
+                  <svg
+                    class="directional-icon"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 12H5m7-7-7 7 7 7" />
+                  </svg>
+
+                  {{ 'journal.details.previousEntry' | translate }}
+                </span>
+
+                <span class="navigation-title">
+                  {{ previous.title[lang()] }}
+                </span>
+              </a>
+            }
+
+            @if (nextEntry(); as next) {
+              <a class="navigation-card next-card" [routerLink]="['/journal', next.slug]">
+                <span class="navigation-label">
+                  {{ 'journal.details.nextEntry' | translate }}
+
+                  <svg
+                    class="directional-icon"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-7-7 7 7-7 7" />
+                  </svg>
+                </span>
+
+                <span class="navigation-title">
+                  {{ next.title[lang()] }}
+                </span>
+              </a>
+            }
+          </nav>
+        }
+      } @else {
+        <div class="not-found">
+          <div class="not-found-icon">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 3h10l4 4v14H5zM15 3v5h4" />
+              <path d="m9 12 6 6m0-6-6 6" />
+            </svg>
+          </div>
+
+          <h1>
+            {{ 'journal.details.notFoundTitle' | translate }}
+          </h1>
+
+          <p>
+            {{ 'journal.details.notFoundDescription' | translate }}
+          </p>
+
+          <a class="primary-link" routerLink="/journal">
+            {{ 'journal.details.backToJournal' | translate }}
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
